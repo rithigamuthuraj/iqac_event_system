@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; background: #0f1220; color: #eaeaf2; margin: 0; }
+.nav { display:flex; gap:20px; padding:16px; background:#1a1f35; }
+.nav a { color:#c9d1ff; text-decoration:none; font-weight:600; }
+.container { max-width: 900px; margin: 24px auto; padding: 24px; background:#141831; border-radius:12px; }
+h2 { color:#ffffff; }
+.msg { padding:8px; border-radius:8px; margin-bottom:8px; max-width:70%; }
+.msg.user { background:#20304f; margin-left:auto; }
+.msg.bot { background:#1a1f35; margin-right:auto; }

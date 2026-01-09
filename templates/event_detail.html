@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ row[1] }} Details</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      max-width: 850px;
+      margin: 30px auto;
+    }
+    h2 {
+      color: #2c5364;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    p {
+      margin: 8px 0;
+      font-size: 1rem;
+      color: #333;
+    }
+    strong {
+      color: #1e3c72;
+    }
+    .photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .photos img {
+      width: 180px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    a {
+      color: #1e3c72;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>{{ row[1] }} ({{ row[2] }})</h2>
+    <p><strong>Date:</strong> {{ row[3] }}</p>
+    <p><strong>Venue:</strong> {{ row[4] }}</p>
+    <p><strong>Department:</strong> {{ row[5] }}</p>
+    <p><strong>Speaker:</strong> {{ row[6] }}</p>
+
+    <p><strong>Attendance PDF (1st Year):</strong>
+      {% if row[7] %}
+        <a href="/static/uploads/{{ row[7] }}">View PDF</a>
+      {% else %}
+        Not uploaded
+      {% endif %}
+    </p>
+
+    <p><strong>Attendance PDF (2nd Year):</strong>
+      {% if row[8] %}
+        <a href="/static/uploads/{{ row[8] }}">View PDF</a>
+      {% else %}
+        Not uploaded
+      {% endif %}
+    </p>
+
+    <h3>Photos:</h3>
+    <div class="photos">
+      {% for photo in row[9].split(',') %}
+        {% if photo %}
+          <img src="/static/uploads/{{ photo }}" alt="Event Photo">
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <p><strong>Invitation:</strong>
+      {% if row[10] %}
+        <a href="/static/uploads/{{ row[10] }}">View File</a>
+      {% else %}
+        Not uploaded
+      {% endif %}
+    </p>
+
+    <p><strong>Feedback:</strong> {{ row[11] }}</p>
+
+    <a href="/events" class="back-link">⬅ Back to Events List</a>
+  </div>
+</body>
+</html>

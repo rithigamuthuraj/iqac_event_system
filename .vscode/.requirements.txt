@@ -1,0 +1,4 @@
+flask
+reportlab
+pdf2image
+pillow

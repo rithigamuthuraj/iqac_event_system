@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IQAC Event Form</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins&display=swap">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+    .container {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      width: 640px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="date"], input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    input[type="submit"] {
+      margin-top: 26px;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #ffd700, #ffae00);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    input[type="submit"]:hover {
+      background: linear-gradient(90deg, #ffae00, #ffd700);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <form class="container" method="POST" enctype="multipart/form-data">
+    <h1>IQAC Event Form</h1>
+
+    <label>Event Name</label>
+    <input type="text" name="event_name" required>
+
+    <label>Event Type</label>
+    <input type="text" name="event_type" required>
+
+    <label>Date</label>
+    <input type="date" name="event_date" required>
+
+    <label>Venue</label>
+    <input type="text" name="venue" required>
+
+    <label>Department</label>
+    <input type="text" name="department" required>
+
+    <label>Speaker</label>
+    <input type="text" name="speaker" required>
+
+    <label>Feedback</label>
+    <input type="text" name="feedback">
+
+   <label>Attendance Images (multiple)</label>
+   <input type="file" name="attendance_images" multiple accept=".jpg,.jpeg,.png">
+
+    <label>Invitation (image or PDF)</label>
+    <input type="file" name="invitation" accept="image/*,.pdf">
+
+    <label>Photos (max 5)</label>
+    <input type="file" name="photos" multiple accept="image/*">
+
+    <input type="submit" value="Generate Report">
+  </form>
+</body>
+</html>
